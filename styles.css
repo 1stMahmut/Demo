@@ -367,6 +367,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .contact-photo { width: 100%; height: auto; aspect-ratio: 563 / 425; }
 }
 
+/* ------------------------------------------------------------ phone version (hidden while the notice is on) */
 @media (max-width: 900px) {
   br.d { display: none; }
   body { font-size: 18px; line-height: 1.35; }
@@ -498,4 +499,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .contact-form { grid-template-columns: 1fr; }
   .field { grid-column: 1 / -1; }
   .t-label h2 { font-size: 38px; }
+}
+
+/* ------------------------------------------------------------ desktop-only notice
+   Like the original, screens under 1024px get a notice instead of the site.
+   The phone version above stays in the code: set MOBILE_NOTICE = False in cook/build.py to show it. */
+.mobile-notice { display: none; }
+@media (max-width: 1023px) {
+  .notice-on body { background: var(--white); }
+  .notice-on .skip, .notice-on .site-header, .notice-on main, .notice-on .site-footer { display: none; }
+  .notice-on .mobile-notice { display: block; min-height: 100vh; overflow: hidden; text-align: center; }
+  .mn-logo { width: 48.5%; height: auto; aspect-ratio: 282 / 113; object-fit: cover; margin: min(3.6vw, 24px) auto 0; position: relative; left: 1.3%; }
+  .mn-text {
+    margin: min(4.1vw, 29px) auto 0; padding: 0 min(8vw, 60px);
+    font-weight: 400; font-style: italic; font-size: min(6.667vw, 46.67px); line-height: .9; color: var(--ink); padding-bottom: .9em;
+  }
+  .mn-photo { width: 104.6%; max-width: none; margin: -6px 0 0 -2.3%; aspect-ratio: 408 / 269; object-fit: cover; }
 }

@@ -9,6 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# True: screens under 1024px see the "desktop only" notice, like the original site.
+# False: they see the full phone version instead.
+MOBILE_NOTICE = True
+
 NAV = [
     ("HOME", "index.html", None),
     ("ABOUT", "about.html", None),
@@ -53,7 +57,7 @@ def nav_html(active):
 def page(filename, title, description, body, active=None, body_class=""):
     active = active or filename
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en"{' class="notice-on"' if MOBILE_NOTICE else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,6 +71,11 @@ def page(filename, title, description, body, active=None, body_class=""):
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
+<div class="mobile-notice">
+  <img class="mn-logo" src="img/logo-color.jpg" alt="M Powered Life" width="282" height="113">
+  <h2 class="mn-text">Our website is currently<br>available only in desktop<br>view (on a computer)<br><br>In a meanwhile you<br>can contact us at<br>connect@m-powered.life</h2>
+  <img class="mn-photo" src="img/mobile-notice.jpg" alt="Milica with eyes closed and hands on her heart" width="1600" height="1066">
+</div>
 <header class="site-header">
   <div class="header-top">
     <a class="logo" href="index.html"><img src="img/logo-color.jpg" alt="M Powered Life" width="282" height="113"></a>

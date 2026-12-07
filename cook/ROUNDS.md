@@ -60,3 +60,16 @@ Known gaps: nav uses Nunito Sans instead of Avenir (paid font) so letter shapes 
 EB Garamond where the original falls back from Adobe Caslon; previous-retreat entries are not links (their 9 gallery
 pages are out of scope).
 Stop check: bar met by self-score only | cap 3h not reached | screenshots approved: waiting on user.
+
+## Round 04
+
+Focus: user feedback.
+User feedback inbox:
+- "Don't make the mobile version keep it the same with the notice" | round 04 | done, proof: cook/compare/notice.jpg
+- "Don't delete the phone version just hide it" | round 04 | done, proof: switch test below
+Changes: screens under 1024px show the original's notice (logo, italic message with connect@m-powered.life, photo)
+on every page, scaled with screen width like the original. The phone layout stays in styles.css and app.js and is
+hidden by the `notice-on` class; MOBILE_NOTICE in cook/build.py switches it.
+Measured: breakpoint on the original is exact (notice at 1023px, desktop at 1024px), mine matches. Notice positions
+within 1 to 3 px of the original at 390, 750 and 1000px. Switch off: phone version and menu work; switch on: notice only.
+Desktop unchanged: all 11 pages within 3 px of the original's height.
