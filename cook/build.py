@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # True: screens under 1024px see the "desktop only" notice, like the original site.
 # False: they see the full phone version instead.
-MOBILE_NOTICE = True
+MOBILE_NOTICE = False
 
 NAV = [
     ("HOME", "index.html", None),
